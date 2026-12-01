@@ -863,3 +863,42 @@ footer {
         transform: none;
     }
 }
+
+/* Contact Section */
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.contact-buttons .btn {
+    min-width: 170px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.contact-note {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-top: 20px;
+}
+
+/* Mobile Contact Layout */
+
+@media (max-width: 600px) {
+
+    .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-buttons .btn {
+        width: 100%;
+        max-width: 350px;
+    }
+
+}
