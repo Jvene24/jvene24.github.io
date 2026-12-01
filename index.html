@@ -10,6 +10,107 @@
     <meta name="description" content="Electrical engineering portfolio of Jeremy Venegas, featuring power electronics, RF engineering, robotics, embedded systems, circuit design, and control systems.">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Portfolio Image Styling */
+
+        .portfolio-photo {
+            display: block;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .portfolio-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .hero .portfolio-headshot {
+            float: right;
+            width: clamp(120px, 24vw, 240px);
+            margin: 0 0 24px 28px;
+        }
+
+        .hero .portfolio-headshot img {
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .hero-content::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .project-image:has(.portfolio-photo) {
+            padding: 0;
+        }
+
+        .project-image .portfolio-photo {
+            width: 100%;
+            height: 100%;
+        }
+
+        .project-image .portfolio-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .portfolio-gallery {
+            margin-top: 18px;
+        }
+
+        .portfolio-gallery summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .portfolio-gallery-grid,
+        .portfolio-experience-images {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 150px), 1fr)
+            );
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .portfolio-gallery-grid figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .portfolio-gallery-grid img {
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+        }
+
+        .portfolio-gallery-grid figcaption {
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
+
+        .portfolio-experience-images {
+            max-width: 760px;
+        }
+
+        .portfolio-experience-images img {
+            max-height: 300px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 600px) {
+            .hero .portfolio-headshot {
+                float: none;
+                width: 160px;
+                margin: 0 auto 24px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -17,7 +118,9 @@
     <!-- Navigation -->
     <header>
         <nav class="navbar">
-            <a class="logo" href="#home">JV | ENGINEERING</a>
+            <a class="logo" href="#home">
+                JV | ENGINEERING
+            </a>
 
             <div class="nav-links">
                 <a href="#home">Home</a>
@@ -32,7 +135,17 @@
 
     <!-- Homepage Introduction -->
     <section id="home" class="hero">
+
         <div class="hero-content">
+
+            <a class="portfolio-photo portfolio-headshot"
+               href="images/headshot.jpg"
+               target="_blank"
+               rel="noopener">
+
+                <img src="images/headshot.jpg"
+                     alt="Professional portrait of Jeremy Venegas">
+            </a>
 
             <p class="eyebrow">
                 ELECTRICAL ENGINEERING | UIC
@@ -40,7 +153,9 @@
 
             <h1>Jeremy Venegas</h1>
 
-            <h2>From Technical Experience to Engineering Design.</h2>
+            <h2>
+                From Technical Experience to Engineering Design.
+            </h2>
 
             <p>
                 Electrical engineering student and United States
@@ -50,6 +165,7 @@
             </p>
 
             <div class="hero-buttons">
+
                 <a href="#projects" class="btn primary">
                     View Engineering Projects
                 </a>
@@ -57,9 +173,11 @@
                 <a href="#about" class="btn secondary">
                     About Me
                 </a>
+
             </div>
 
         </div>
+
     </section>
 
     <!-- Professional Highlights -->
@@ -121,7 +239,9 @@
     <!-- Engineering Projects -->
     <section id="projects" class="section">
 
-        <p class="eyebrow">DESIGN | SIMULATION | VALIDATION</p>
+        <p class="eyebrow">
+            DESIGN | SIMULATION | VALIDATION
+        </p>
 
         <h2>Engineering Projects</h2>
 
@@ -131,7 +251,18 @@
             <article class="project-card">
 
                 <div class="project-image">
-                    <span>Power Electronics</span>
+
+                    <a class="portfolio-photo"
+                       href="images/inverter-schematic.png"
+                       target="_blank"
+                       rel="noopener">
+
+                        <img src="images/inverter-schematic.png"
+                             alt="KiCad inverter schematic"
+                             loading="lazy">
+
+                    </a>
+
                 </div>
 
                 <div class="project-content">
@@ -156,6 +287,93 @@
                         <span>TI C2000</span>
                     </div>
 
+                    <!-- Senior Design Image Gallery -->
+                    <details class="portfolio-gallery">
+
+                        <summary>View project images</summary>
+
+                        <div class="portfolio-gallery-grid">
+
+                            <figure>
+
+                                <a class="portfolio-photo"
+                                   href="images/rectifier-schematic.png"
+                                   target="_blank"
+                                   rel="noopener">
+
+                                    <img src="images/rectifier-schematic.png"
+                                         alt="Dual-input rectifier schematic"
+                                         loading="lazy">
+
+                                </a>
+
+                                <figcaption>
+                                    Dual-input rectifier schematic
+                                </figcaption>
+
+                            </figure>
+
+                            <figure>
+
+                                <a class="portfolio-photo"
+                                   href="images/rectifier-simulation.png"
+                                   target="_blank"
+                                   rel="noopener">
+
+                                    <img src="images/rectifier-simulation.png"
+                                         alt="Simulink rectifier model"
+                                         loading="lazy">
+
+                                </a>
+
+                                <figcaption>
+                                    Simulink rectifier model
+                                </figcaption>
+
+                            </figure>
+
+                            <figure>
+
+                                <a class="portfolio-photo"
+                                   href="images/inverter-simulation.png"
+                                   target="_blank"
+                                   rel="noopener">
+
+                                    <img src="images/inverter-simulation.png"
+                                         alt="Simulink inverter model"
+                                         loading="lazy">
+
+                                </a>
+
+                                <figcaption>
+                                    Simulink inverter model
+                                </figcaption>
+
+                            </figure>
+
+                            <figure>
+
+                                <a class="portfolio-photo"
+                                   href="images/wifi-lcd.png"
+                                   target="_blank"
+                                   rel="noopener">
+
+                                    <img src="images/wifi-lcd.png"
+                                         alt="Wi-Fi and LCD schematic"
+                                         loading="lazy">
+
+                                </a>
+
+                                <figcaption>
+                                    Wi-Fi and LCD schematic
+                                </figcaption>
+
+                            </figure>
+
+                        </div>
+
+                    </details>
+
                 </div>
 
             </article>
@@ -164,7 +382,18 @@
             <article class="project-card">
 
                 <div class="project-image">
-                    <span>RF Engineering</span>
+
+                    <a class="portfolio-photo"
+                       href="images/hfss-antenna.png"
+                       target="_blank"
+                       rel="noopener">
+
+                        <img src="images/hfss-antenna.png"
+                             alt="HFSS dipole antenna model"
+                             loading="lazy">
+
+                    </a>
+
                 </div>
 
                 <div class="project-content">
@@ -197,7 +426,18 @@
             <article class="project-card">
 
                 <div class="project-image">
-                    <span>Robotics and Embedded Systems</span>
+
+                    <a class="portfolio-photo"
+                       href="images/robotic-arm.jpeg"
+                       target="_blank"
+                       rel="noopener">
+
+                        <img src="images/robotic-arm.jpeg"
+                             alt="Assembled wireless robotic arm"
+                             loading="lazy">
+
+                    </a>
+
                 </div>
 
                 <div class="project-content">
@@ -227,6 +467,55 @@
                         <span>3D Printing</span>
                         <span>Embedded Systems</span>
                     </div>
+
+                    <!-- Robotics Image Gallery -->
+                    <details class="portfolio-gallery">
+
+                        <summary>View project images</summary>
+
+                        <div class="portfolio-gallery-grid">
+
+                            <figure>
+
+                                <a class="portfolio-photo"
+                                   href="images/robotic-controller.jpeg"
+                                   target="_blank"
+                                   rel="noopener">
+
+                                    <img src="images/robotic-controller.jpeg"
+                                         alt="Wireless joystick controller"
+                                         loading="lazy">
+
+                                </a>
+
+                                <figcaption>
+                                    Wireless joystick controller
+                                </figcaption>
+
+                            </figure>
+
+                            <figure>
+
+                                <a class="portfolio-photo"
+                                   href="images/servo-testing.jpeg"
+                                   target="_blank"
+                                   rel="noopener">
+
+                                    <img src="images/servo-testing.jpeg"
+                                         alt="Servo motor testing"
+                                         loading="lazy">
+
+                                </a>
+
+                                <figcaption>
+                                    Servo motor testing
+                                </figcaption>
+
+                            </figure>
+
+                        </div>
+
+                    </details>
 
                 </div>
 
@@ -310,7 +599,9 @@
         <div class="skills-grid">
 
             <div class="skill-card">
+
                 <h3>Design and Simulation</h3>
+
                 <ul>
                     <li>MATLAB</li>
                     <li>Simulink</li>
@@ -318,10 +609,13 @@
                     <li>Ansys HFSS</li>
                     <li>LTspice</li>
                 </ul>
+
             </div>
 
             <div class="skill-card">
+
                 <h3>Electrical Engineering</h3>
+
                 <ul>
                     <li>Analog Circuit Design</li>
                     <li>Power Electronics</li>
@@ -330,10 +624,13 @@
                     <li>PCB Design</li>
                     <li>Wireless Communications</li>
                 </ul>
+
             </div>
 
             <div class="skill-card">
+
                 <h3>Embedded Systems and Programming</h3>
+
                 <ul>
                     <li>C/C++</li>
                     <li>Arduino</li>
@@ -342,10 +639,13 @@
                     <li>Wireless RF Transceivers</li>
                     <li>Embedded Firmware Development</li>
                 </ul>
+
             </div>
 
             <div class="skill-card">
+
                 <h3>Hardware and Instrumentation</h3>
+
                 <ul>
                     <li>Oscilloscopes</li>
                     <li>Function Generators</li>
@@ -354,10 +654,13 @@
                     <li>Circuit Prototyping</li>
                     <li>Soldering and Hardware Assembly</li>
                 </ul>
+
             </div>
 
             <div class="skill-card">
+
                 <h3>Robotics and Prototyping</h3>
+
                 <ul>
                     <li>Robotic Systems Integration</li>
                     <li>3D Printing</li>
@@ -365,10 +668,13 @@
                     <li>Rapid Prototyping</li>
                     <li>Hardware Integration</li>
                 </ul>
+
             </div>
 
             <div class="skill-card">
+
                 <h3>Professional Skills</h3>
+
                 <ul>
                     <li>Technical Troubleshooting</li>
                     <li>Engineering Documentation</li>
@@ -377,6 +683,7 @@
                     <li>Experimental Validation</li>
                     <li>Technical Training</li>
                 </ul>
+
             </div>
 
         </div>
@@ -386,52 +693,120 @@
     <!-- Education and Experience -->
     <section id="experience" class="section">
 
-        <p class="eyebrow">PROFESSIONAL DEVELOPMENT</p>
+        <p class="eyebrow">
+            PROFESSIONAL DEVELOPMENT
+        </p>
 
         <h2>Education and Experience</h2>
 
+        <!-- University -->
         <div class="experience-item">
+
             <h3>University of Illinois Chicago</h3>
+
             <p>Bachelor of Science in Electrical Engineering</p>
+
             <p>Expected Graduation: December 2027</p>
+
             <p>Cumulative GPA: 3.98 / 4.00</p>
+
         </div>
 
+        <!-- Military Experience -->
         <div class="experience-item">
+
             <h3>United States Marine Corps</h3>
+
+            <div class="portfolio-experience-images">
+
+                <a class="portfolio-photo"
+                   href="images/atc-tower.JPG"
+                   target="_blank"
+                   rel="noopener">
+
+                    <img src="images/atc-tower.JPG"
+                         alt="Air traffic control tower"
+                         loading="lazy">
+
+                </a>
+
+                <a class="portfolio-photo"
+                   href="images/rf-communicatoin.jpg"
+                   target="_blank"
+                   rel="noopener">
+
+                    <img src="images/rf-communicatoin.jpg"
+                         alt="RF communications equipment"
+                         loading="lazy">
+
+                </a>
+
+            </div>
+
             <p>Air Traffic Control Communications Technician</p>
+
             <p>2019 – 2024</p>
+
             <p>
                 Maintained, troubleshot, and deployed complex
                 radio frequency and communications systems
                 while leading technical personnel and supporting
                 operational readiness.
             </p>
+
             <p>
                 Recipient of the Navy and Marine Corps
                 Achievement Medal.
             </p>
+
         </div>
 
+        <!-- Teaching Experience -->
         <div class="experience-item">
+
             <h3>Peer Learning Assistant</h3>
-            <p>General Physics II — Electricity and Magnetism</p>
+
+            <p>
+                General Physics II — Electricity and Magnetism
+            </p>
+
             <p>University of Illinois Chicago</p>
+
             <p>
                 Supported student learning through technical
                 explanations, small-group discussions, and
                 problem-solving instruction in electricity
                 and magnetism.
             </p>
+
         </div>
 
+        <!-- Solar Internship -->
         <div class="experience-item">
+
             <h3>Solar Construction Internship</h3>
+
+            <div class="portfolio-experience-images">
+
+                <a class="portfolio-photo"
+                   href="images/solar-array.jpeg"
+                   target="_blank"
+                   rel="noopener">
+
+                    <img src="images/solar-array.jpeg"
+                         alt="Commercial rooftop solar array"
+                         loading="lazy">
+
+                </a>
+
+            </div>
+
             <p>
                 Supported commercial solar installations,
                 technical coordination, quality assurance,
                 material procurement, and engineering documentation.
             </p>
+
         </div>
 
     </section>
@@ -449,18 +824,23 @@
             electronics, embedded systems, and hardware design.
         </p>
 
-        <a href="https://github.com/Jvene24" class="btn secondary">
+        <a href="https://github.com/Jvene24"
+           class="btn secondary">
+
             GitHub Profile
+
         </a>
 
     </section>
 
     <!-- Footer -->
     <footer>
+
         <p>
             &copy; 2026 Jeremy Venegas |
             Electrical Engineering Portfolio
         </p>
+
     </footer>
 
 </body>
