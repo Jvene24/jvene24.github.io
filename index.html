@@ -10,7 +10,66 @@
     <meta name="description" content="Electrical engineering portfolio of Jeremy Venegas, featuring power electronics, RF engineering, robotics, embedded systems, circuit design, and control systems.">
 
     <link rel="stylesheet" href="style.css">
+/* Image Lightbox */
 
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 50px 20px 20px;
+    box-sizing: border-box;
+}
+
+.image-lightbox.active {
+    display: flex;
+}
+
+.image-lightbox img {
+    max-width: 95%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lightbox-caption {
+    color: white;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.portfolio-photo {
+    cursor: zoom-in;
+}
+
+body.lightbox-open {
+    overflow: hidden;
+}
     <style>
         /* Portfolio Image Styling */
 
@@ -842,6 +901,117 @@
         </p>
 
     </footer>
+<!-- Image Lightbox -->
 
+<div id="imageLightbox"
+     class="image-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Enlarged portfolio image"
+     aria-hidden="true">
+
+    <button id="lightboxClose"
+            class="lightbox-close"
+            aria-label="Close image">
+        &times;
+    </button>
+
+    <img id="lightboxImage" alt="">
+
+    <p id="lightboxCaption"
+       class="lightbox-caption">
+    </p>
+
+</div>
+
+<script>
+    const lightbox =
+        document.getElementById("imageLightbox");
+
+    const lightboxImage =
+        document.getElementById("lightboxImage");
+
+    const lightboxCaption =
+        document.getElementById("lightboxCaption");
+
+    const lightboxClose =
+        document.getElementById("lightboxClose");
+
+    let previousFocus = null;
+
+    // Open enlarged image
+    document.querySelectorAll(".portfolio-photo")
+        .forEach(function(link) {
+
+            link.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                const image = link.querySelector("img");
+
+                previousFocus = link;
+
+                lightboxImage.src = link.href;
+                lightboxImage.alt = image.alt;
+                lightboxCaption.textContent = image.alt;
+
+                lightbox.classList.add("active");
+                lightbox.setAttribute("aria-hidden", "false");
+
+                document.body.classList.add("lightbox-open");
+
+                lightboxClose.focus();
+
+            });
+
+        });
+
+    // Close enlarged image
+    function closeLightbox() {
+
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove("lightbox-open");
+
+        lightboxImage.removeAttribute("src");
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+
+    }
+
+    // Close using X button
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    // Close by clicking outside the image
+    lightbox.addEventListener("click", function(event) {
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+
+    });
+
+    // Keyboard controls
+    document.addEventListener("keydown", function(event) {
+
+        if (!lightbox.classList.contains("active")) {
+            return;
+        }
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+
+        if (event.key === "Tab") {
+            event.preventDefault();
+            lightboxClose.focus();
+        }
+
+    });
+
+</script>
 </body>
 </html>
