@@ -296,358 +296,1279 @@ body.lightbox-open {
 
     </section>
 
-    <!-- Engineering Projects -->
-    <section id="projects" class="section">
+   
+<!-- Engineering Projects -->
+<section id="projects" class="section">
 
-        <p class="eyebrow">
-            DESIGN | SIMULATION | VALIDATION
-        </p>
+    <p class="eyebrow">
+        DESIGN | SIMULATION | VALIDATION
+    </p>
 
-        <h2>Engineering Projects</h2>
+    <h2>Engineering Projects</h2>
 
-        <div class="project-grid">
+    <div class="project-grid">
 
-            <!-- Project 1: Senior Design -->
-            <article class="project-card">
+        <!-- ========================================= -->
+        <!-- PROJECT 1: PORTABLE POWER CONVERSION       -->
+        <!-- ========================================= -->
 
-                <div class="project-image">
+        <article class="project-card">
 
-                    <a class="portfolio-photo"
-                       href="images/inverter-schematic.png"
-                       target="_blank"
-                       rel="noopener">
+            <div class="project-image">
 
-                        <img src="images/inverter-schematic.png"
-                             alt="KiCad inverter schematic"
-                             loading="lazy">
+                <a class="portfolio-photo"
+                   href="images/inverter-schematic.png">
 
-                    </a>
+                    <img src="images/inverter-schematic.png"
+                         alt="KiCad full-bridge inverter schematic"
+                         loading="lazy">
 
+                </a>
+
+            </div>
+
+            <div class="project-content">
+
+                <p class="project-category">
+                    SENIOR DESIGN | IN PROGRESS
+                </p>
+
+                <h3>Portable Power Conversion System</h3>
+
+                <p>
+                    Development of a portable power conversion
+                    system incorporating AC-DC rectification,
+                    DC-DC conversion, battery supplementation,
+                    embedded control, and sinusoidal pulse-width
+                    modulation (SPWM) inversion.
+                </p>
+
+                <div class="tags">
+                    <span>KiCad</span>
+                    <span>MATLAB</span>
+                    <span>Simulink</span>
+                    <span>Power Electronics</span>
+                    <span>TI C2000</span>
+                    <span>PCB Design</span>
                 </div>
 
-                <div class="project-content">
+                <!-- Technical Details -->
 
-                    <p class="project-category">
-                        SENIOR DESIGN | IN PROGRESS
-                    </p>
+                <details class="technical-details">
 
-                    <h3>Portable Power Conversion System</h3>
+                    <summary>View Technical Details</summary>
 
-                    <p>
-                        Development of a portable power conversion
-                        system incorporating AC-DC rectification,
-                        DC-DC conversion, battery supplementation,
-                        embedded control, and SPWM inversion.
-                    </p>
+                    <div class="technical-content">
 
-                    <div class="tags">
-                        <span>KiCad</span>
-                        <span>Simulink</span>
-                        <span>Power Electronics</span>
-                        <span>TI C2000</span>
-                    </div>
+                        <h4>Project Objective</h4>
 
-                    <!-- Senior Design Image Gallery -->
-                    <details class="portfolio-gallery">
+                        <p>
+                            Develop a portable electrical power
+                            conversion system capable of increasing
+                            available output power through multiple
+                            energy sources while providing electrical
+                            protection, real-time monitoring, and
+                            local and remote control.
+                        </p>
 
-                        <summary>View project images</summary>
+                        <h4>Hardware Design</h4>
 
-                        <div class="portfolio-gallery-grid">
+                        <p>
+                            The system architecture incorporates
+                            transformer-isolated AC inputs,
+                            full-bridge rectification, DC bus
+                            filtering, battery supplementation
+                            through DC-DC conversion, and a
+                            full-bridge inverter.
+                        </p>
 
-                            <figure>
+                        <p>
+                            Isolated voltage sensing is implemented
+                            using Texas Instruments AMC3336
+                            isolated delta-sigma modulators.
+                            The embedded hardware is designed
+                            around the TI C2000 F28379D
+                            microcontroller, with additional
+                            Wi-Fi communication and LCD integration.
+                        </p>
 
-                                <a class="portfolio-photo"
-                                   href="images/rectifier-schematic.png"
-                                   target="_blank"
-                                   rel="noopener">
+                        <h4>Modeling and Simulation</h4>
 
-                                    <img src="images/rectifier-schematic.png"
-                                         alt="Dual-input rectifier schematic"
-                                         loading="lazy">
+                        <p>
+                            MATLAB Simulink models were developed
+                            to evaluate rectification, DC-DC
+                            conversion, SPWM generation, output
+                            filtering, and inverter performance
+                            before physical implementation.
+                        </p>
 
-                                </a>
+                        <div class="technical-metrics">
 
-                                <figcaption>
-                                    Dual-input rectifier schematic
-                                </figcaption>
+                            <div class="technical-metric">
+                                <strong>24.02 V</strong>
+                                <span>RMS Output Voltage</span>
+                            </div>
 
-                            </figure>
+                            <div class="technical-metric">
+                                <strong>1.60 A</strong>
+                                <span>RMS Output Current</span>
+                            </div>
 
-                            <figure>
+                            <div class="technical-metric">
+                                <strong>38.47 W</strong>
+                                <span>Output Power</span>
+                            </div>
 
-                                <a class="portfolio-photo"
-                                   href="images/rectifier-simulation.png"
-                                   target="_blank"
-                                   rel="noopener">
+                            <div class="technical-metric">
+                                <strong>1.37%</strong>
+                                <span>Voltage THD</span>
+                            </div>
 
-                                    <img src="images/rectifier-simulation.png"
-                                         alt="Simulink rectifier model"
-                                         loading="lazy">
+                            <div class="technical-metric">
+                                <strong>60 Hz</strong>
+                                <span>Output Frequency</span>
+                            </div>
 
-                                </a>
-
-                                <figcaption>
-                                    Simulink rectifier model
-                                </figcaption>
-
-                            </figure>
-
-                            <figure>
-
-                                <a class="portfolio-photo"
-                                   href="images/inverter-simulation.png"
-                                   target="_blank"
-                                   rel="noopener">
-
-                                    <img src="images/inverter-simulation.png"
-                                         alt="Simulink inverter model"
-                                         loading="lazy">
-
-                                </a>
-
-                                <figcaption>
-                                    Simulink inverter model
-                                </figcaption>
-
-                            </figure>
-
-                            <figure>
-
-                                <a class="portfolio-photo"
-                                   href="images/wifi-lcd.png"
-                                   target="_blank"
-                                   rel="noopener">
-
-                                    <img src="images/wifi-lcd.png"
-                                         alt="Wi-Fi and LCD schematic"
-                                         loading="lazy">
-
-                                </a>
-
-                                <figcaption>
-                                    Wi-Fi and LCD schematic
-                                </figcaption>
-
-                            </figure>
+                            <div class="technical-metric">
+                                <strong>89.6%</strong>
+                                <span>Simulated Efficiency</span>
+                            </div>
 
                         </div>
 
-                    </details>
+                        <p class="technical-note">
+                            Results obtained from the earlier
+                            36 VDC inverter simulation model.
+                            These results represent simulated
+                            performance and have not yet been
+                            physically validated.
+                        </p>
 
-                </div>
+                        <h4>Individual Contributions</h4>
 
-            </article>
+                        <ul>
+                            <li>
+                                Designed dual-input rectification
+                                and filtering circuitry.
+                            </li>
 
-            <!-- Project 2: Antenna Design -->
-            <article class="project-card">
+                            <li>
+                                Developed inverter and embedded
+                                hardware schematics in KiCad.
+                            </li>
 
-                <div class="project-image">
+                            <li>
+                                Selected power electronics,
+                                voltage sensing, and protection
+                                components.
+                            </li>
 
-                    <a class="portfolio-photo"
-                       href="images/hfss-antenna.png"
-                       target="_blank"
-                       rel="noopener">
+                            <li>
+                                Collaborated on MATLAB Simulink
+                                power conversion models.
+                            </li>
 
-                        <img src="images/hfss-antenna.png"
-                             alt="HFSS dipole antenna model"
-                             loading="lazy">
+                            <li>
+                                Evaluated simulated voltage,
+                                current, power, and harmonic
+                                distortion.
+                            </li>
 
-                    </a>
+                            <li>
+                                Defined microcontroller hardware
+                                interfaces and software requirements.
+                            </li>
+                        </ul>
 
-                </div>
+                        <h4>Current Status</h4>
 
-                <div class="project-content">
+                        <p>
+                            Hardware design and simulation are
+                            in progress. Subsequent development
+                            will focus on physical prototyping,
+                            embedded software integration,
+                            subsystem testing, and experimental
+                            validation.
+                        </p>
 
-                    <p class="project-category">
-                        ELECTROMAGNETICS
-                    </p>
-
-                    <h3>2 GHz Dipole Antenna Analysis</h3>
-
-                    <p>
-                        Analytical and numerical investigation of
-                        a half-wave dipole antenna above a ground
-                        plane, evaluating radiation patterns,
-                        directivity, impedance, and efficiency.
-                    </p>
-
-                    <div class="tags">
-                        <span>Ansys HFSS</span>
-                        <span>MATLAB</span>
-                        <span>RF</span>
-                        <span>Antenna Design</span>
                     </div>
 
-                </div>
+                </details>
 
-            </article>
+                <!-- Project Images -->
 
-            <!-- Project 3: Robotic Arm -->
-            <article class="project-card">
+                <details class="portfolio-gallery">
 
-                <div class="project-image">
+                    <summary>View Project Images</summary>
 
-                    <a class="portfolio-photo"
-                       href="images/robotic-arm.jpeg"
-                       target="_blank"
-                       rel="noopener">
+                    <div class="portfolio-gallery-grid">
 
-                        <img src="images/robotic-arm.jpeg"
-                             alt="Assembled wireless robotic arm"
-                             loading="lazy">
+                        <figure>
 
-                    </a>
+                            <a class="portfolio-photo"
+                               href="images/inverter-schematic.png">
 
-                </div>
+                                <img src="images/inverter-schematic.png"
+                                     alt="KiCad inverter schematic"
+                                     loading="lazy">
 
-                <div class="project-content">
+                            </a>
 
-                    <p class="project-category">
-                        INDEPENDENT ENGINEERING PROJECT
-                    </p>
+                            <figcaption>
+                                Full-bridge inverter schematic
+                            </figcaption>
 
-                    <h3>Wireless 5-DOF Robotic Arm</h3>
+                        </figure>
 
-                    <p>
-                        Designed and built a five-degree-of-freedom
-                        robotic arm featuring custom electronic
-                        circuitry, wireless handheld control,
-                        multi-channel PWM servo control, and a
-                        modified 3D-printed chassis. Developed
-                        embedded firmware for smooth motion,
-                        joystick calibration, and communication
-                        failsafe operation.
-                    </p>
+                        <figure>
 
-                    <div class="tags">
-                        <span>Arduino</span>
-                        <span>C/C++</span>
-                        <span>nRF24L01</span>
-                        <span>PCA9685</span>
-                        <span>3D Printing</span>
-                        <span>Embedded Systems</span>
+                            <a class="portfolio-photo"
+                               href="images/rectifier-schematic.png">
+
+                                <img src="images/rectifier-schematic.png"
+                                     alt="Dual-input rectifier schematic"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Dual-input rectifier schematic
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/rectifier-simulation.png">
+
+                                <img src="images/rectifier-simulation.png"
+                                     alt="Simulink rectifier model"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Rectifier simulation model
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/inverter-simulation.png">
+
+                                <img src="images/inverter-simulation.png"
+                                     alt="Simulink power conversion model"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Power conversion simulation
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/wifi-lcd.png">
+
+                                <img src="images/wifi-lcd.png"
+                                     alt="Wi-Fi and LCD hardware schematic"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Wi-Fi and LCD hardware integration
+                            </figcaption>
+
+                        </figure>
+
                     </div>
 
-                    <!-- Robotics Image Gallery -->
-                    <details class="portfolio-gallery">
+                </details>
 
-                        <summary>View project images</summary>
+            </div>
 
-                        <div class="portfolio-gallery-grid">
+        </article>
 
-                            <figure>
 
-                                <a class="portfolio-photo"
-                                   href="images/robotic-controller.jpeg"
-                                   target="_blank"
-                                   rel="noopener">
+        <!-- ========================================= -->
+        <!-- PROJECT 2: ANTENNA ANALYSIS                -->
+        <!-- ========================================= -->
 
-                                    <img src="images/robotic-controller.jpeg"
-                                         alt="Wireless joystick controller"
-                                         loading="lazy">
+        <article class="project-card">
 
-                                </a>
+            <div class="project-image">
 
-                                <figcaption>
-                                    Wireless joystick controller
-                                </figcaption>
+                <a class="portfolio-photo"
+                   href="images/hfss-antenna.png">
 
-                            </figure>
+                    <img src="images/hfss-antenna.png"
+                         alt="2 GHz dipole antenna modeled in Ansys HFSS"
+                         loading="lazy">
 
-                            <figure>
+                </a>
 
-                                <a class="portfolio-photo"
-                                   href="images/servo-testing.jpeg"
-                                   target="_blank"
-                                   rel="noopener">
+            </div>
 
-                                    <img src="images/servo-testing.jpeg"
-                                         alt="Servo motor testing"
-                                         loading="lazy">
+            <div class="project-content">
 
-                                </a>
+                <p class="project-category">
+                    RF ENGINEERING | ELECTROMAGNETICS
+                </p>
 
-                                <figcaption>
-                                    Servo motor testing
-                                </figcaption>
+                <h3>2 GHz Dipole Antenna Analysis</h3>
 
-                            </figure>
+                <p>
+                    Analytical and numerical investigation of a
+                    half-wave dipole antenna positioned above
+                    a conducting ground plane, evaluating
+                    radiation characteristics, directivity,
+                    input impedance, reflection coefficient,
+                    and voltage standing wave ratio.
+                </p>
+
+                <div class="tags">
+                    <span>Ansys HFSS</span>
+                    <span>MATLAB</span>
+                    <span>RF Engineering</span>
+                    <span>Electromagnetics</span>
+                    <span>Antenna Design</span>
+                </div>
+
+                <!-- Technical Details -->
+
+                <details class="technical-details">
+
+                    <summary>View Technical Details</summary>
+
+                    <div class="technical-content">
+
+                        <h4>Project Objective</h4>
+
+                        <p>
+                            Investigate the effects of antenna
+                            height above a perfectly electrically
+                            conducting ground plane on the
+                            radiation characteristics and
+                            electrical performance of a
+                            half-wave dipole antenna operating
+                            at 2 GHz.
+                        </p>
+
+                        <h4>Antenna Design Parameters</h4>
+
+                        <div class="technical-metrics">
+
+                            <div class="technical-metric">
+                                <strong>2.00 GHz</strong>
+                                <span>Design Frequency</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>149.90 mm</strong>
+                                <span>Wavelength</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>74.95 mm</strong>
+                                <span>Dipole Length</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>0.30 mm</strong>
+                                <span>Dipole Radius</span>
+                            </div>
 
                         </div>
 
-                    </details>
+                        <h4>Analytical Modeling</h4>
 
-                </div>
+                        <p>
+                            Developed MATLAB models using
+                            electromagnetic theory and the
+                            method of images to calculate
+                            radiation patterns and directivity
+                            for antenna heights of lambda/8,
+                            lambda/4, and lambda/2.
+                        </p>
 
-            </article>
+                        <p>
+                            Numerical integration of the
+                            radiation intensity was used to
+                            determine maximum directivity.
+                            Angular grid convergence was
+                            evaluated to verify numerical
+                            consistency.
+                        </p>
 
-            <!-- Project 4: Control Systems -->
-            <article class="project-card">
+                        <h4>Full-Wave Electromagnetic Simulation</h4>
 
-                <div class="project-image">
-                    <span>Control Systems</span>
-                </div>
+                        <p>
+                            Constructed corresponding antenna
+                            geometries in Ansys HFSS and
+                            evaluated far-field radiation
+                            patterns, directivity, input
+                            impedance, S11, VSWR, and total
+                            efficiency.
+                        </p>
 
-                <div class="project-content">
+                        <h4>Directivity Comparison</h4>
 
-                    <p class="project-category">
-                        FEEDBACK SYSTEMS
-                    </p>
+                        <div class="technical-table-wrapper">
 
-                    <h3>Control System Design and Optimization</h3>
+                            <table class="technical-table">
 
-                    <p>
-                        Modeling and optimization of feedback
-                        control systems through stability analysis,
-                        controller tuning, root locus, and
-                        transient response evaluation.
-                    </p>
+                                <thead>
 
-                    <div class="tags">
-                        <span>MATLAB</span>
-                        <span>Simulink</span>
-                        <span>Control Theory</span>
+                                    <tr>
+                                        <th>Height</th>
+                                        <th>MATLAB</th>
+                                        <th>HFSS</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>&lambda;/8</td>
+                                        <td>8.7046 dBi</td>
+                                        <td>8.9232 dBi</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>&lambda;/4</td>
+                                        <td>7.4849 dBi</td>
+                                        <td>8.1781 dBi</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>&lambda;/2</td>
+                                        <td>8.4165 dBi</td>
+                                        <td>8.3395 dBi</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <h4>HFSS Electrical Performance</h4>
+
+                        <div class="technical-table-wrapper">
+
+                            <table class="technical-table">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Height</th>
+                                        <th>S11</th>
+                                        <th>VSWR</th>
+                                        <th>Efficiency</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>&lambda;/8</td>
+                                        <td>-3.38 dB</td>
+                                        <td>5.20</td>
+                                        <td>54.51%</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>&lambda;/4</td>
+                                        <td>-5.45 dB</td>
+                                        <td>3.29</td>
+                                        <td>71.86%</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>&lambda;/2</td>
+                                        <td>-9.08 dB</td>
+                                        <td>2.08</td>
+                                        <td>88.96%</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <h4>Model Validation</h4>
+
+                        <div class="technical-metrics">
+
+                            <div class="technical-metric">
+                                <strong>0.6932 dB</strong>
+                                <span>Maximum Directivity Difference</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>0.00031 dB</strong>
+                                <span>Maximum Grid Convergence Difference</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>2.1511 dBi</strong>
+                                <span>Calculated Free-Space Dipole Directivity</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>2.1500 dBi</strong>
+                                <span>Theoretical Reference Directivity</span>
+                            </div>
+
+                        </div>
+
+                        <h4>Engineering Conclusions</h4>
+
+                        <p>
+                            The analytical and full-wave
+                            simulation results demonstrated
+                            close agreement in maximum
+                            directivity across the three
+                            investigated antenna heights.
+                        </p>
+
+                        <p>
+                            Increasing the antenna height
+                            to lambda/2 produced the best
+                            impedance matching and highest
+                            total efficiency among the
+                            investigated configurations.
+                        </p>
+
+                        <p class="technical-note">
+                            All results were obtained through
+                            analytical calculations and
+                            electromagnetic simulation.
+                            No physical antenna measurements
+                            were performed.
+                        </p>
+
+                        <h4>Individual Contributions</h4>
+
+                        <ul>
+                            <li>
+                                Developed analytical MATLAB
+                                antenna models.
+                            </li>
+
+                            <li>
+                                Constructed and simulated
+                                antenna geometries in HFSS.
+                            </li>
+
+                            <li>
+                                Evaluated radiation patterns
+                                and electrical performance.
+                            </li>
+
+                            <li>
+                                Performed numerical convergence
+                                and analytical validation.
+                            </li>
+
+                            <li>
+                                Documented the methodology
+                                and results in an IEEE-style
+                                technical report.
+                            </li>
+                        </ul>
+
                     </div>
 
-                </div>
+                </details>
 
-            </article>
+                <!-- Antenna Image Gallery -->
 
-            <!-- Project 5: Analog Electronics -->
-            <article class="project-card">
+                <details class="portfolio-gallery">
 
-                <div class="project-image">
-                    <span>Analog Electronics</span>
-                </div>
+                    <summary>View Project Images</summary>
 
-                <div class="project-content">
+                    <div class="portfolio-gallery-grid">
 
-                    <p class="project-category">
-                        CIRCUIT DESIGN
-                    </p>
+                        <figure>
 
-                    <h3>Analog Electronics Design and Testing</h3>
+                            <a class="portfolio-photo"
+                               href="images/hfss-antenna.png">
 
-                    <p>
-                        Circuit simulation, construction, and
-                        experimental characterization of transistor
-                        amplifiers, active filters, semiconductor
-                        devices, and analog circuits.
-                    </p>
+                                <img src="images/hfss-antenna.png"
+                                     alt="HFSS antenna geometry"
+                                     loading="lazy">
 
-                    <div class="tags">
-                        <span>LTspice</span>
-                        <span>WaveForms</span>
-                        <span>Circuit Analysis</span>
+                            </a>
+
+                            <figcaption>
+                                HFSS antenna geometry
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/Directivity Plot2 Lambda8.png">
+
+                                <img src="images/Directivity Plot2 Lambda8.png"
+                                     alt="Directivity plot at lambda over eight"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Directivity — &lambda;/8
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/VSWR Plot1 Lambda8.png">
+
+                                <img src="images/VSWR Plot1 Lambda8.png"
+                                     alt="VSWR plot at lambda over eight"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                VSWR — &lambda;/8
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/Directivity Plot2 Lambda4.png">
+
+                                <img src="images/Directivity Plot2 Lambda4.png"
+                                     alt="Directivity plot at lambda over four"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Directivity — &lambda;/4
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/VSWR Plot1 Lambda4.png">
+
+                                <img src="images/VSWR Plot1 Lambda4.png"
+                                     alt="VSWR plot at lambda over four"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                VSWR — &lambda;/4
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/Directivity Plot2 Lambda2.png">
+
+                                <img src="images/Directivity Plot2 Lambda2.png"
+                                     alt="Directivity plot at lambda over two"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Directivity — &lambda;/2
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/VSWR Plot1 Lambda2.png">
+
+                                <img src="images/VSWR Plot1 Lambda2.png"
+                                     alt="VSWR plot at lambda over two"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                VSWR — &lambda;/2
+                            </figcaption>
+
+                        </figure>
+
                     </div>
 
+                </details>
+
+            </div>
+
+        </article>
+
+
+        <!-- ========================================= -->
+        <!-- PROJECT 3: WIRELESS ROBOTIC ARM            -->
+        <!-- ========================================= -->
+
+        <article class="project-card">
+
+            <div class="project-image">
+
+                <a class="portfolio-photo"
+                   href="images/robotic-arm.jpeg">
+
+                    <img src="images/robotic-arm.jpeg"
+                         alt="Completed wireless robotic arm prototype"
+                         loading="lazy">
+
+                </a>
+
+            </div>
+
+            <div class="project-content">
+
+                <p class="project-category">
+                    INDEPENDENT ENGINEERING PROJECT
+                </p>
+
+                <h3>Wireless 5-DOF Robotic Arm</h3>
+
+                <p>
+                    Designed and built a five-degree-of-freedom
+                    robotic arm incorporating custom electronic
+                    circuitry, wireless handheld control,
+                    multi-channel PWM servo control, embedded
+                    firmware, and a modified 3D-printed chassis.
+                </p>
+
+                <div class="tags">
+                    <span>Arduino</span>
+                    <span>C/C++</span>
+                    <span>nRF24L01</span>
+                    <span>PCA9685</span>
+                    <span>3D Printing</span>
+                    <span>Embedded Systems</span>
+                    <span>Wireless Communication</span>
                 </div>
 
-            </article>
+                <!-- Technical Details -->
 
-        </div>
+                <details class="technical-details">
 
-    </section>
+                    <summary>View Technical Details</summary>
+
+                    <div class="technical-content">
+
+                        <h4>Project Objective</h4>
+
+                        <p>
+                            Develop a remotely operated robotic
+                            arm integrating mechanical,
+                            electrical, and embedded software
+                            subsystems into a functional
+                            electromechanical prototype.
+                        </p>
+
+                        <div class="technical-metrics">
+
+                            <div class="technical-metric">
+                                <strong>5</strong>
+                                <span>Degrees of Freedom</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>3</strong>
+                                <span>Control Joysticks</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>2.4 GHz</strong>
+                                <span>Wireless Communication Band</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>PWM</strong>
+                                <span>Servo Control Method</span>
+                            </div>
+
+                        </div>
+
+                        <h4>Wireless Communication</h4>
+
+                        <p>
+                            Developed a handheld wireless
+                            controller utilizing analog
+                            joystick inputs and nRF24L01
+                            radio transceivers for communication
+                            between the operator and the
+                            robotic arm.
+                        </p>
+
+                        <p>
+                            The transmitter processes user
+                            inputs and sends control information
+                            to the receiving microcontroller,
+                            which translates the commands
+                            into servo position updates.
+                        </p>
+
+                        <h4>Embedded Hardware</h4>
+
+                        <p>
+                            Integrated Arduino microcontrollers
+                            with a PCA9685 multi-channel PWM
+                            controller to independently
+                            operate the robotic arm's
+                            servo motors.
+                        </p>
+
+                        <h4>Firmware Development</h4>
+
+                        <p>
+                            Developed embedded C/C++ firmware
+                            to process joystick inputs,
+                            calibrate control signals,
+                            coordinate servo movement,
+                            and implement communication
+                            failsafe functionality.
+                        </p>
+
+                        <h4>Mechanical Integration</h4>
+
+                        <p>
+                            Modified and assembled a
+                            3D-printed robotic arm chassis,
+                            integrated servo motors,
+                            and routed electrical connections
+                            to accommodate the mechanical
+                            movement of the system.
+                        </p>
+
+                        <h4>Prototyping and Testing</h4>
+
+                        <p>
+                            Developed breadboard prototypes
+                            to evaluate wireless communication,
+                            joystick operation, and multi-servo
+                            control before integrating the
+                            electronic subsystems into the
+                            assembled robotic arm.
+                        </p>
+
+                        <h4>Individual Contributions</h4>
+
+                        <ul>
+                            <li>
+                                Designed and assembled the
+                                electronic control circuitry.
+                            </li>
+
+                            <li>
+                                Developed transmitter and
+                                receiver firmware.
+                            </li>
+
+                            <li>
+                                Implemented wireless RF
+                                communication.
+                            </li>
+
+                            <li>
+                                Integrated multi-channel
+                                PWM servo control.
+                            </li>
+
+                            <li>
+                                Modified and assembled the
+                                mechanical chassis.
+                            </li>
+
+                            <li>
+                                Prototyped and tested
+                                individual subsystems.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </details>
+
+                <!-- Robotics Image Gallery -->
+
+                <details class="portfolio-gallery">
+
+                    <summary>View Project Images</summary>
+
+                    <div class="portfolio-gallery-grid">
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/robotic-arm.jpeg">
+
+                                <img src="images/robotic-arm.jpeg"
+                                     alt="Assembled robotic arm"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Assembled robotic arm prototype
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/robotic-controller.jpeg">
+
+                                <img src="images/robotic-controller.jpeg"
+                                     alt="Wireless joystick controller"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Wireless handheld controller
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <a class="portfolio-photo"
+                               href="images/servo-testing.jpeg">
+
+                                <img src="images/servo-testing.jpeg"
+                                     alt="Servo motor breadboard testing"
+                                     loading="lazy">
+
+                            </a>
+
+                            <figcaption>
+                                Multi-servo subsystem testing
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </article>
+
+
+        <!-- ========================================= -->
+        <!-- PROJECT 4: CONTROL SYSTEMS                 -->
+        <!-- ========================================= -->
+
+        <article class="project-card">
+
+            <div class="project-image">
+
+                <svg viewBox="0 0 600 300"
+                     xmlns="http://www.w3.org/2000/svg"
+                     class="control-diagram"
+                     role="img"
+                     aria-label="Generic closed-loop feedback control system">
+
+                    <defs>
+
+                        <marker id="controlArrow"
+                                markerWidth="8"
+                                markerHeight="8"
+                                refX="7"
+                                refY="3"
+                                orient="auto">
+
+                            <path d="M0,0 L7,3 L0,6"
+                                  fill="#60a5fa"/>
+
+                        </marker>
+
+                    </defs>
+
+                    <rect width="600"
+                          height="300"
+                          fill="#101c30"/>
+
+                    <g stroke="#60a5fa"
+                       stroke-width="2"
+                       fill="none">
+
+                        <line x1="25" y1="115"
+                              x2="93" y2="115"
+                              marker-end="url(#controlArrow)"/>
+
+                        <circle cx="110"
+                                cy="115"
+                                r="17"/>
+
+                        <line x1="127" y1="115"
+                              x2="180" y2="115"
+                              marker-end="url(#controlArrow)"/>
+
+                        <rect x="180" y="85"
+                              width="110" height="60"
+                              rx="5"/>
+
+                        <line x1="290" y1="115"
+                              x2="345" y2="115"
+                              marker-end="url(#controlArrow)"/>
+
+                        <rect x="345" y="85"
+                              width="110" height="60"
+                              rx="5"/>
+
+                        <line x1="455" y1="115"
+                              x2="570" y2="115"
+                              marker-end="url(#controlArrow)"/>
+
+                        <path d="M500 115 V220 H110 V132"
+                              marker-end="url(#controlArrow)"/>
+
+                    </g>
+
+                    <circle cx="500"
+                            cy="115"
+                            r="4"
+                            fill="#60a5fa"/>
+
+                    <g fill="#e2e8f0"
+                       font-family="Arial, sans-serif"
+                       font-size="15"
+                       text-anchor="middle">
+
+                        <text x="50" y="95">R(s)</text>
+
+                        <text x="99" y="110">+</text>
+
+                        <text x="120" y="140">−</text>
+
+                        <text x="235" y="110">Controller</text>
+
+                        <text x="235" y="130">C(s)</text>
+
+                        <text x="400" y="110">Plant</text>
+
+                        <text x="400" y="130">G(s)</text>
+
+                        <text x="550" y="95">Y(s)</text>
+
+                        <text x="305" y="245">
+                            Unity Feedback
+                        </text>
+
+                        <text x="300" y="35"
+                              font-size="20"
+                              font-weight="bold">
+                            Closed-Loop Control System
+                        </text>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <div class="project-content">
+
+                <p class="project-category">
+                    FEEDBACK SYSTEMS | CONTROL THEORY
+                </p>
+
+                <h3>Control System Design and Optimization</h3>
+
+                <p>
+                    Modeling, analysis, and optimization of
+                    feedback control systems through
+                    mathematical modeling, stability analysis,
+                    root locus techniques, controller tuning,
+                    and transient response evaluation.
+                </p>
+
+                <div class="tags">
+                    <span>MATLAB</span>
+                    <span>Simulink</span>
+                    <span>Control Theory</span>
+                    <span>Root Locus</span>
+                    <span>Feedback Systems</span>
+                    <span>System Modeling</span>
+                </div>
+
+                <!-- Technical Details -->
+
+                <details class="technical-details">
+
+                    <summary>View Technical Details</summary>
+
+                    <div class="technical-content">
+
+                        <h4>Project Objective</h4>
+
+                        <p>
+                            Investigate the dynamic behavior
+                            of feedback control systems and
+                            optimize controller parameters
+                            to achieve desired transient
+                            response characteristics while
+                            maintaining closed-loop stability.
+                        </p>
+
+                        <h4>System Modeling</h4>
+
+                        <p>
+                            Developed mathematical and
+                            simulation models of first-order,
+                            second-order, and third-order
+                            systems using transfer functions
+                            and feedback block diagrams.
+                        </p>
+
+                        <p>
+                            Evaluated the effects of additional
+                            poles and zeros on system response,
+                            damping, stability, and transient
+                            performance.
+                        </p>
+
+                        <h4>Stability Analysis</h4>
+
+                        <ul>
+                            <li>Root locus analysis</li>
+
+                            <li>
+                                Routh-Hurwitz stability
+                                criterion
+                            </li>
+
+                            <li>
+                                Closed-loop pole location
+                                analysis
+                            </li>
+
+                            <li>
+                                Transfer function modeling
+                            </li>
+
+                            <li>
+                                Feedback gain evaluation
+                            </li>
+                        </ul>
+
+                        <h4>Controller Optimization</h4>
+
+                        <p>
+                            Evaluated controller gains through
+                            iterative simulation and transient
+                            response analysis to achieve
+                            specified performance objectives.
+                        </p>
+
+                        <div class="technical-metrics">
+
+                            <div class="technical-metric">
+                                <strong>12%</strong>
+                                <span>Target Percent Overshoot</span>
+                            </div>
+
+                            <div class="technical-metric">
+                                <strong>1st–3rd</strong>
+                                <span>System Orders Evaluated</span>
+                            </div>
+
+                        </div>
+
+                        <h4>Performance Evaluation</h4>
+
+                        <p>
+                            Compared system responses based
+                            on percent overshoot, rise time,
+                            settling time, damping, and
+                            steady-state behavior.
+                        </p>
+
+                        <p>
+                            Investigated how changes in system
+                            order and controller parameters
+                            influence the tradeoff between
+                            response speed, overshoot, and
+                            stability.
+                        </p>
+
+                        <h4>Individual Contributions</h4>
+
+                        <ul>
+                            <li>
+                                Developed mathematical
+                                system models.
+                            </li>
+
+                            <li>
+                                Constructed MATLAB and
+                                Simulink feedback models.
+                            </li>
+
+                            <li>
+                                Evaluated stability using
+                                analytical techniques.
+                            </li>
+
+                            <li>
+                                Tuned controller parameters
+                                to meet transient response
+                                objectives.
+                            </li>
+
+                            <li>
+                                Analyzed and documented
+                                system performance.
+                            </li>
+                        </ul>
+
+                        <p class="technical-note">
+                            The cover diagram illustrates
+                            a generic unity-feedback control
+                            architecture. It is not a
+                            specific experimental circuit.
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
 
     <!-- Technical Skills -->
     <section id="skills" class="section">
