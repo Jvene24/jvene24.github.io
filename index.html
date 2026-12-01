@@ -10,66 +10,7 @@
     <meta name="description" content="Electrical engineering portfolio of Jeremy Venegas, featuring power electronics, RF engineering, robotics, embedded systems, circuit design, and control systems.">
 
     <link rel="stylesheet" href="style.css">
-/* Image Lightbox */
 
-.image-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: rgba(0, 0, 0, 0.92);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 50px 20px 20px;
-    box-sizing: border-box;
-}
-
-.image-lightbox.active {
-    display: flex;
-}
-
-.image-lightbox img {
-    max-width: 95%;
-    max-height: 82vh;
-    object-fit: contain;
-    border-radius: 6px;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 15px;
-    right: 25px;
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    font-size: 32px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.lightbox-close:hover {
-    background: rgba(255, 255, 255, 0.3);
-}
-
-.lightbox-caption {
-    color: white;
-    margin-top: 15px;
-    text-align: center;
-    font-size: 1rem;
-}
-
-.portfolio-photo {
-    cursor: zoom-in;
-}
-
-body.lightbox-open {
-    overflow: hidden;
-}
     <style>
         /* Portfolio Image Styling */
 
@@ -169,6 +110,66 @@ body.lightbox-open {
                 margin: 0 auto 24px;
             }
         }
+        /* Image Lightbox */
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 50px 20px 20px;
+    box-sizing: border-box;
+}
+
+.image-lightbox.active {
+    display: flex;
+}
+
+.image-lightbox img {
+    max-width: 95%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lightbox-caption {
+    color: white;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.portfolio-photo {
+    cursor: zoom-in;
+}
+
+body.lightbox-open {
+    overflow: hidden;
+}
     </style>
 </head>
 
