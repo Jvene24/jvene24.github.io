@@ -772,6 +772,92 @@ footer {
 
 }
 
+   /* Final Mobile Optimization */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .hero-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .hero h2 {
+        font-size: 1.25rem;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-experience-images {
+        grid-template-columns: 1fr;
+    }
+
+    .image-lightbox img {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .technical-content {
+        overflow-wrap: anywhere;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .portfolio-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .technical-metrics {
+        grid-template-columns: 1fr;
+    }
+
+}
     .btn:hover,
     .project-card:hover .project-image img {
         transform: none;
