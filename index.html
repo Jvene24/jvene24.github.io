@@ -1850,6 +1850,7 @@ body.lightbox-open {
         </p>
 
     </footer>
+
 <!-- Image Lightbox -->
 
 <div id="imageLightbox"
@@ -1865,15 +1866,41 @@ body.lightbox-open {
         &times;
     </button>
 
+    <p id="lightboxTitle"
+       class="lightbox-title">
+    </p>
+
+    <button id="lightboxPrev"
+            class="lightbox-arrow lightbox-prev"
+            aria-label="Previous image">
+        &#10094;
+    </button>
+
     <img id="lightboxImage" alt="">
 
+    <button id="lightboxNext"
+            class="lightbox-arrow lightbox-next"
+            aria-label="Next image">
+        &#10095;
+    </button>
+
     <p id="lightboxCaption"
-       class="lightbox-caption">
+       class="lightbox-caption"
+       aria-live="polite">
     </p>
+
+    <p id="lightboxCounter"
+       class="lightbox-counter">
+    </p>
+
+    <div id="lightboxDots"
+         class="lightbox-dots">
+    </div>
 
 </div>
 
 <script>
+
     const lightbox =
         document.getElementById("imageLightbox");
 
@@ -1886,9 +1913,102 @@ body.lightbox-open {
     const lightboxClose =
         document.getElementById("lightboxClose");
 
-    let previousFocus = null;
+    const lightboxPrev =
+        document.getElementById("lightboxPrev");
 
-    // Open enlarged image
+    const lightboxNext =
+        document.getElementById("lightboxNext");
+
+    const lightboxCounter =
+        document.getElementById("lightboxCounter");
+
+    const lightboxTitle =
+        document.getElementById("lightboxTitle");
+
+    const lightboxDots =
+        document.getElementById("lightboxDots");
+
+    let previousFocus = null;
+    let currentGallery = [];
+    let currentIndex = 0;
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    // Display the selected image
+
+    function showImage(index) {
+
+        const total = currentGallery.length;
+
+        if (!total) return;
+
+        currentIndex = (index + total) % total;
+
+        const link = currentGallery[currentIndex];
+        const image = link.querySelector("img");
+
+        const figure = link.closest("figure");
+
+        const caption = figure
+            ? figure.querySelector("figcaption")
+            : null;
+
+        lightboxImage.src = link.href;
+        lightboxImage.alt = image.alt;
+
+        lightboxCaption.textContent = caption
+            ? caption.textContent.trim()
+            : image.alt;
+
+        lightboxCounter.textContent =
+            `${currentIndex + 1} / ${total}`;
+
+        lightboxPrev.hidden = total <= 1;
+        lightboxNext.hidden = total <= 1;
+        lightboxCounter.hidden = total <= 1;
+
+        // Gallery navigation dots
+
+        lightboxDots.replaceChildren();
+
+        if (total > 1) {
+
+            currentGallery.forEach(function(_, i) {
+
+                const dot = document.createElement("button");
+
+                dot.className = "lightbox-dot";
+
+                dot.setAttribute(
+                    "aria-label",
+                    `View image ${i + 1}`
+                );
+
+                dot.setAttribute(
+                    "aria-current",
+                    i === currentIndex ? "true" : "false"
+                );
+
+                if (i === currentIndex) {
+                    dot.classList.add("active");
+                }
+
+                dot.addEventListener("click", function() {
+                    showImage(i);
+                    lightboxClose.focus();
+                });
+
+                lightboxDots.appendChild(dot);
+
+            });
+
+        }
+
+    }
+
+    // Open project-specific image gallery
+
     document.querySelectorAll(".portfolio-photo")
         .forEach(function(link) {
 
@@ -1896,18 +2016,69 @@ body.lightbox-open {
 
                 event.preventDefault();
 
-                const image = link.querySelector("img");
-
                 previousFocus = link;
 
-                lightboxImage.src = link.href;
-                lightboxImage.alt = image.alt;
-                lightboxCaption.textContent = image.alt;
+                const project =
+                    link.closest(".project-card");
+
+                const experience =
+                    link.closest(".portfolio-experience-images");
+
+                if (project) {
+
+                    currentGallery = Array.from(
+                        project.querySelectorAll(
+                            ".portfolio-gallery-grid .portfolio-photo"
+                        )
+                    );
+
+                    if (!currentGallery.some(
+                        item => item.href === link.href
+                    )) {
+                        currentGallery.unshift(link);
+                    }
+
+                    lightboxTitle.textContent =
+                        project.querySelector("h3").textContent;
+
+                } else if (experience) {
+
+                    currentGallery = Array.from(
+                        experience.querySelectorAll(
+                            ".portfolio-photo"
+                        )
+                    );
+
+                    lightboxTitle.textContent =
+                        "Professional Experience";
+
+                } else {
+
+                    currentGallery = [link];
+
+                    lightboxTitle.textContent = "";
+
+                }
+
+                currentIndex = currentGallery.findIndex(
+                    item => item.href === link.href
+                );
+
+                if (currentIndex < 0) {
+                    currentIndex = 0;
+                }
+
+                showImage(currentIndex);
 
                 lightbox.classList.add("active");
-                lightbox.setAttribute("aria-hidden", "false");
 
-                document.body.classList.add("lightbox-open");
+                lightbox.setAttribute(
+                    "aria-hidden", "false"
+                );
+
+                document.body.classList.add(
+                    "lightbox-open"
+                );
 
                 lightboxClose.focus();
 
@@ -1915,26 +2086,43 @@ body.lightbox-open {
 
         });
 
-    // Close enlarged image
+    // Previous and next image controls
+
+    lightboxPrev.addEventListener("click", function() {
+        showImage(currentIndex - 1);
+    });
+
+    lightboxNext.addEventListener("click", function() {
+        showImage(currentIndex + 1);
+    });
+
+    // Close image gallery
+
     function closeLightbox() {
 
         lightbox.classList.remove("active");
-        lightbox.setAttribute("aria-hidden", "true");
 
         document.body.classList.remove("lightbox-open");
-
-        lightboxImage.removeAttribute("src");
 
         if (previousFocus) {
             previousFocus.focus();
         }
 
+        lightbox.setAttribute("aria-hidden", "true");
+
+        lightboxImage.removeAttribute("src");
+
+        currentGallery = [];
+        currentIndex = 0;
+
     }
 
-    // Close using X button
-    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxClose.addEventListener(
+        "click", closeLightbox
+    );
 
     // Close by clicking outside the image
+
     lightbox.addEventListener("click", function(event) {
 
         if (event.target === lightbox) {
@@ -1943,7 +2131,8 @@ body.lightbox-open {
 
     });
 
-    // Keyboard controls
+    // Keyboard navigation
+
     document.addEventListener("keydown", function(event) {
 
         if (!lightbox.classList.contains("active")) {
@@ -1954,13 +2143,85 @@ body.lightbox-open {
             closeLightbox();
         }
 
-        if (event.key === "Tab") {
+        if (event.key === "ArrowLeft") {
             event.preventDefault();
-            lightboxClose.focus();
+            showImage(currentIndex - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            showImage(currentIndex + 1);
+        }
+
+        // Keep keyboard focus inside the gallery
+
+        if (event.key === "Tab") {
+
+            const buttons = Array.from(
+                lightbox.querySelectorAll("button:not([hidden])")
+            );
+
+            const first = buttons[0];
+            const last = buttons[buttons.length - 1];
+
+            if (event.shiftKey &&
+                document.activeElement === first) {
+
+                event.preventDefault();
+                last.focus();
+
+            } else if (!event.shiftKey &&
+                       document.activeElement === last) {
+
+                event.preventDefault();
+                first.focus();
+
+            }
+
         }
 
     });
 
+    // Mobile swipe navigation
+
+    lightboxImage.addEventListener(
+        "touchstart",
+        function(event) {
+
+            touchStartX = event.changedTouches[0].screenX;
+            touchStartY = event.changedTouches[0].screenY;
+
+        },
+        { passive: true }
+    );
+
+    lightboxImage.addEventListener(
+        "touchend",
+        function(event) {
+
+            const deltaX =
+                event.changedTouches[0].screenX - touchStartX;
+
+            const deltaY =
+                event.changedTouches[0].screenY - touchStartY;
+
+            if (Math.abs(deltaX) < 50 ||
+                Math.abs(deltaX) < Math.abs(deltaY)) {
+                return;
+            }
+
+            if (deltaX < 0) {
+                showImage(currentIndex + 1);
+            } else {
+                showImage(currentIndex - 1);
+            }
+
+        },
+        { passive: true }
+    );
+
 </script>
+
 </body>
 </html>
+
